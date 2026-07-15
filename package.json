@@ -1,0 +1,17 @@
+{
+  "name": "ticket-app-monorepo",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "mongo": "bash backend/scripts/start-mongo.sh",
+    "dev:backend": "npm run dev -w backend",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:mobile": "npm run dev -w apps/mobile",
+    "seed": "npm run seed -w backend",
+    "seed:demo": "npm run seed:demo -w backend"
+  }
+}

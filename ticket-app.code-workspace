@@ -1,0 +1,15 @@
+{
+  "folders": [
+    { "name": "backend-api (4100)", "path": "backend" },
+    { "name": "web (5180)", "path": "apps/web" },
+    { "name": "mobile (5181)", "path": "apps/mobile" },
+    { "name": "shared-ui", "path": "packages/shared-ui" },
+    { "name": "api-client", "path": "packages/api-client" },
+    { "name": "shared-types", "path": "packages/shared-types" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true
+    }
+  }
+}

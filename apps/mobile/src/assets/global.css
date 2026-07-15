@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, .app-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.ticket-code, .ticket-amount, .ticket-date {
+  font-family: var(--font-mono);
+}
+
+/*
+ * Elemento firma del diseño: el "stub" de ticket con muesca perforada,
+ * como si estuviera arrancado de un boleto físico. Se usa en TicketCard.vue.
+ */
+.ticket-stub {
+  position: relative;
+  border-radius: 16px;
+  overflow: visible;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: var(--v-theme-background, #F6F5F9);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ticket-stub::before { left: -11px; }
+.ticket-stub::after { right: -11px; }
+
+.ticket-divider {
+  border-top: 2px dashed rgba(43, 32, 74, 0.25);
+  margin: 0 4px;
+}

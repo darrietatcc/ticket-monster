@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --ink: #1a1d27;
+  --ink-soft: #6b7080;
+  --label: #858ba0;
+  --line: #e9ebf2;
+  --brand: #4f46e5;
+  --brand-soft: #eeedfb;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+h1, h2, h3, .app-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.ticket-code, .ticket-amount, .ticket-date {
+  font-family: var(--font-mono);
+}
+
+/* Etiquetas de sección: mayúsculas pequeñas, gris, tracking amplio */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--label);
+}
+
+/* Tarjeta blanca con borde sutil (default de VCard vía plugins/vuetify.js) */
+.panel {
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 3px rgba(23, 26, 40, 0.05) !important;
+}
+
+/* .app-btn — clase distintiva de los botones: píldora, peso 600 */
+.app-btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.app-btn.v-btn--variant-flat {
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.3);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.app-btn.v-btn--variant-flat:hover {
+  box-shadow: 0 3px 8px rgba(79, 70, 229, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Botón secundario: blanco con borde, texto oscuro ("Volver") */
+.app-btn.v-btn--variant-outlined {
+  background: #fff;
+  border-color: #dfe2ec;
+  color: var(--ink);
+}
+
+/* Navegación superior estilo tabs */
+.nav-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #3f4354;
+}
+
+/* Breadcrumbs: "Eventos › Nuevo" */
+.crumb-link {
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.crumb-link:hover { text-decoration: underline; }
+
+/* Tab píldora ("INFORMACIÓN BÁSICA") */
+.tab-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5a5f73;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.tab-pill--active {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+/* Icono cuadrado suave junto al título de cada panel */
+.panel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* Campos de formulario: etiqueta arriba + input gris claro redondeado */
+.field-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3a3f52;
+  margin-bottom: 6px;
+}
+
+.field-label .req { color: #e5484d; }
+
+.v-field--variant-outlined {
+  background: #f8f9fc;
+  border-radius: 10px;
+}
+
+.v-field__outline { color: #e3e6f0; }
+.v-field--focused .v-field__outline { color: var(--brand); }
+
+/* Tabla admin estilo panel: cabecera gris con mayúsculas pequeñas */
+.admin-table thead th {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--label) !important;
+  background: #fafbfd;
+  white-space: nowrap;
+}
+
+.admin-table tbody td {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+/* Filas clicables del listado publico de eventos */
+.event-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.event-row:hover {
+  background: #fafbfd;
+}
+
+/* Chip de estado con punto de color ("● Disponible") */
+.status-chip { font-weight: 600; }
+
+.status-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 6px;
+}
+
+/* Fila de estado con switch (como "Estado del establecimiento") */
+.state-row {
+  background: #f8f9fc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* Stub de ticket con muesca perforada (TicketCard.vue) */
+.ticket-stub {
+  position: relative;
+  border-radius: 16px;
+  overflow: visible;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: #f5f6fa;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ticket-stub::before { left: -11px; }
+.ticket-stub::after { right: -11px; }
+
+.ticket-divider {
+  border-top: 2px dashed var(--line);
+  margin: 0 4px;
+}

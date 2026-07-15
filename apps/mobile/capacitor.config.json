@@ -1,0 +1,14 @@
+{
+  "appId": "com.ticketsapp.mobile",
+  "appName": "Tickets App",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "BarcodeScanner": {
+      "cameraPermissionText": "Necesitamos acceso a la cámara para escanear los tickets de ingreso."
+    }
+  }
+}

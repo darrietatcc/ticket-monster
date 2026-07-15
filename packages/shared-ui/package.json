@@ -1,0 +1,9 @@
+{
+  "name": "@ticket-app/shared-ui",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "peerDependencies": {
+    "vue": "^3.4.0",
+    "vuetify": "^3.6.0"
+  }
+}
