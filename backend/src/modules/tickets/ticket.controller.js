@@ -9,6 +9,9 @@ const { asyncHandler } = require('../../middlewares/error.middleware');
 const getMyTickets = asyncHandler(async (req, res) => {
   const tickets = await Ticket.find({ userId: req.user.id })
     .populate('eventId', 'nombre fecha lugar imagen')
+    // La orden se popula para que el perfil pueda agrupar las entradas por
+    // compra y mostrar fecha, total y estado de pago de cada transaccion.
+    .populate('orderId', 'total cantidadTickets precioUnitario estadoPago createdAt')
     .sort({ createdAt: -1 });
 
   return ok(res, tickets);

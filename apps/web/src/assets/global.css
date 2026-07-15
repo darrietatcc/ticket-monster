@@ -177,6 +177,56 @@ h1, h2, h3, .app-title {
   border-radius: 10px;
 }
 
+/* Paneles de compra del perfil: cada compra es una tarjeta blanca independiente.
+   Vuetify por defecto une los paneles en un bloque continuo con esquinas rectas
+   y un separador ::after; aqui se separan y se redondean uno a uno. */
+.order-panels .v-expansion-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px !important;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(23, 26, 40, 0.05);
+  margin-bottom: 12px;
+}
+
+/* Linea divisoria que Vuetify inserta entre paneles contiguos */
+.order-panels .v-expansion-panel::after {
+  display: none !important;
+}
+
+/* Sin esto, el panel abierto se separa del resto con un margen extra */
+.order-panels .v-expansion-panel--active:not(:first-child),
+.order-panels .v-expansion-panel--active + .v-expansion-panel {
+  margin-top: 0;
+}
+
+.order-panels .v-expansion-panel-title {
+  padding: 16px 20px;
+  min-height: 72px;
+}
+
+.order-panels .v-expansion-panel-title__overlay {
+  opacity: 0;
+}
+
+.order-panels .v-expansion-panel-title:hover {
+  background: #fafbfd;
+}
+
+/* El contenido va sobre el fondo de pagina: las muescas del ticket
+   (.ticket-stub::before/::after) estan pintadas de ese color y sobre blanco
+   se verian como lunares desencajados. */
+.order-panels .v-expansion-panel-text__wrapper {
+  padding: 4px 16px 16px;
+  background: #f5f6fa;
+}
+
+/* Subtitulo gris bajo el titulo de cada compra */
+.panel-sub {
+  font-size: 12.5px;
+  color: var(--label);
+  margin-top: 2px;
+}
+
 /* Stub de ticket con muesca perforada (TicketCard.vue) */
 .ticket-stub {
   position: relative;
